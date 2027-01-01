@@ -1,22 +1,18 @@
-import { useState } from "react"
+import { useState } from "react";
 
 // components
-import SearchBar from "../search/SearchBar"
+import SearchBar from "../search/SearchBar";
 
 const Hero = (props) => {
   // Initialize the initial heroData and its modifier function
-  const [heroData, setHeroData] = useState({ searchText: "" })
+  const [heroData, setHeroData] = useState({ searchText: "" });
 
   // change the heroData with the value typed in the search box
   const searchTextChange = (e) => {
-    setHeroData({ ...heroData, searchText: e.target.value })
+    setHeroData((prevState) => ({ ...prevState, searchText: e.target.value }));
+  };
 
-    if ((e.keyCode == 13 || e.which == 13) && heroData.searchText) {
-      props.searchByValue(heroData.searchText)
-    }
-  }
-
-  const { searchText } = heroData
+  const { searchText } = heroData;
 
   return (
     <div className="hero-div">
@@ -29,7 +25,7 @@ const Hero = (props) => {
         searchByValue={props.searchByValue}
       />
     </div>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;

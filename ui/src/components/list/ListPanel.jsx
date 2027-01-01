@@ -1,12 +1,12 @@
-import React from "react"
-import { Routes, Route } from "react-router-dom"
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
 // components
-import ListAllRestaurants from "./ListAllRestaurants"
-import ListEachRestaurant from "./ListEachRestaurant"
+import ListAllRestaurants from "./ListAllRestaurants";
+import ListEachRestaurant from "./ListEachRestaurant";
 
 const ListPanel = (props) => {
-  const { restaurants } = props
+  const { restaurants } = props;
 
   return (
     <div className="all-restaurants">
@@ -21,7 +21,7 @@ const ListPanel = (props) => {
         ></Route>
       </Routes>
     </div>
-  )
-}
+  );
+};
 
-export default ListPanel
+export default ListPanel;

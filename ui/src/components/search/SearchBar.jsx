@@ -1,24 +1,23 @@
 // SearchBar component
 export default ({ searchText, searchTextChange, searchByValue }) => {
+
+  function handleFormAction(formData) {
+    searchByValue(String(formData.get("search")));
+  }
+
   return (
-    <div className="search-bar">
+    <form className="search-bar" action={handleFormAction}>
       <input
+        name="search"
         className="search-box"
         type="text"
         value={searchText}
-        onKeyPress={searchTextChange}
         onChange={searchTextChange}
         placeholder="Search restaurants by name, cuisines etc."
       />
       <i className="fa fa-search search-icon"></i>
 
-      <button
-        className="btn search-btn"
-        onClick={() => searchByValue(searchText)}
-      >
-        {" "}
-        search{" "}
-      </button>
-    </div>
-  )
-}
+      <button className="btn search-btn"> search </button>
+    </form>
+  );
+};

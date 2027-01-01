@@ -171,6 +171,10 @@ input[type="text"] {
 
 .all-restaurants {
     overflow-y: auto;
+    /* scollbar related */
+    scrollbar-width: thin;
+    scrollbar-color: var(--dark-grey) transparent;
+    scrollbar-gutter: stable;
 }
 
 .restaurant-info {
@@ -275,6 +279,10 @@ a {
     border: solid 1px var(--dark-grey);
     border-radius: 5px;
     overflow-y: auto;
+    /* scollbar related */
+    scrollbar-width: thin;
+    scrollbar-color: var(--dark-grey) transparent;
+    scrollbar-gutter: stable;
 }
 
 .filter-info {
@@ -388,15 +396,6 @@ a {
     justify-self: center;
 }
 
-/* scroll bar related */
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: var(--dark-grey);
-    border-radius: 8px;
-}
 
 /* media queries */
 @media screen and (max-width: 500px) {

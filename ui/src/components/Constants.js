@@ -1,6 +1,6 @@
 // list of all the constants
 const Constants = () => {
-  const url = "http://localhost:3000/services"
+  const url = "http://localhost:3000/services";
   return {
     url,
 
@@ -28,15 +28,15 @@ const Constants = () => {
     MAPPING: {
       cost: "cost for two",
       establishment: "establishment type",
-      low: "less Than &#8377;250",
-      medium: "&#8377;250 To &#8377;500",
-      high: "&#8377;500+",
+      low: "less Than ₹250",
+      medium: "₹250 To ₹500",
+      high: "₹500+",
 
       inc: "Price low to high",
       dec: "Price high to low",
       rating: "Rating",
     },
-  }
-}
+  };
+};
 
-export default Constants
+export default Constants;

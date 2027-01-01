@@ -1,25 +1,25 @@
-import { useState } from "react"
+import { useState } from "react";
 
 // component
-import FilterPanel from "../filter/FilterPanel"
+import FilterPanel from "../filter/FilterPanel";
 
 const Footer = (props) => {
   // Initialize the initial state and its modifier function
-  const [footerData, setFooterData] = useState({ showFilters: false })
+  const [footerData, setFooterData] = useState({ showFilters: false });
 
   const toggeleFilterPanel = () => {
-    setFooterData({ ...footerData, showFilters: !footerData.showFilters })
-  }
+    setFooterData({ ...footerData, showFilters: !footerData.showFilters });
+  };
 
-  const { restaurants, updateFilter, responseId, showRestaurantsStyle } = props
-  const { showFilters } = footerData
+  const { restaurants, updateFilter, responseId, showRestaurantsStyle } = props;
+  const { showFilters } = footerData;
 
   const showFiltersStyle =
-    showFilters == true ? "filter-panel" : "filter-panel hide-div"
+    showFilters == true ? "filter-panel" : "filter-panel hide-div";
   const showFooterStyle =
-    showRestaurantsStyle == false ? "footer hide-div" : "footer"
+    showRestaurantsStyle == false ? "footer hide-div" : "footer";
 
-  console.log("ShowFilters is here", showFilters)
+  console.log("ShowFilters is here", showFilters);
   return (
     <div className={showFooterStyle} onClick={toggeleFilterPanel}>
       <div>
@@ -35,7 +35,7 @@ const Footer = (props) => {
         />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
