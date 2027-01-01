@@ -9,11 +9,7 @@ const Hero = (props) => {
 
   // change the heroData with the value typed in the search box
   const searchTextChange = (e) => {
-    setHeroData({ ...heroData, searchText: e.target.value });
-
-    if ((e.keyCode == 13 || e.which == 13) && heroData.searchText) {
-      props.searchByValue(heroData.searchText);
-    }
+    setHeroData((prevState) => ({ ...prevState, searchText: e.target.value }));
   };
 
   const { searchText } = heroData;
