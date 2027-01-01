@@ -8,7 +8,7 @@ import Loading from "./Loading";
 import { SearchProvider, SearchConsumer } from "./search/SearchContext";
 
 // constants
-import Constants from "./Constants"
+import Constants from "./Constants";
 
 const Content = (props) => {
   // Initialize the initial content and its modifier function
@@ -17,69 +17,70 @@ const Content = (props) => {
     showLoading: false,
     modifyOrig: false,
     responseId: "",
-  })
+  });
 
-  const allConstants = Constants()
+  const allConstants = Constants();
 
   const searchTextChange = (e) => {
     // change the content with the value typed in the search box
-    setContent({ ...content, searchText: e.target.value })
-    if (e.keyCode == 13 || e.which == 13) {
-      searchByValue()
-    }
-  }
+    setContent({ ...content, searchText: e.target.value });
+  };
 
   useEffect(() => {
-    getRestaurants()
-  }, [])
+    getRestaurants();
+  }, []);
 
   const searchByValue = (e) => {
     if (e) {
-      const id = e.target.id
-      console.log("Function clicked from COntext", id)
+      const id = e.target ? e.target.id : e;
+      console.log("Function clicked from Context", id);
 
-      const searchType = id.substring(0, id.indexOf("-"))
-      const searchValue = id.substr(id.indexOf("-") + 1)
+      const searchType = id.substring(0, id.indexOf("-"));
+      const searchValue = id.substr(id.indexOf("-") + 1);
 
       // define the data
-      const data = {}
-      data[searchType] = searchValue
+      const data = {};
+      data[searchType] = searchValue;
 
       // define url
-      const url = allConstants.getRestaurants.replace("{value}", "")
+      const url = e.target
+        ? allConstants.getRestaurants.replace("{value}", "")
+        : allConstants.getRestaurants.replace("{value}", e);
 
       // API call to the back end
-      getRestaurants(url, data)
-    } else if (content.searchText != "") {
+      getRestaurants(url, data);
+    } else if (content.searchText) {
       // if ENTER key is pressed
       console.log(
         "ENTER key pressed / SEARCH button clicked...",
-        content.searchText
-      )
+        content.searchText,
+      );
 
       // API call to the back end
-      getRestaurants()
+      getRestaurants();
     }
-  }
+  };
 
   // get all the restaurants
   const getRestaurants = async (url, data) => {
     // set content to show the Loading icon
-    setContent({ ...content, showLoading: true })
+    setContent({ ...content, showLoading: true });
 
     const searchText =
       content.searchText && props.searchText !== content.searchText
         ? content.searchText
-        : props.searchText
+        : props.searchText;
 
-    url = url? url: allConstants.getRestaurants.replace("{value}", searchText);
+    url = url
+      ? url
+      : allConstants.getRestaurants.replace("{value}", searchText);
     const config = {
       method: allConstants.method.POST,
       header: allConstants.header,
-    }
+    };
 
     if (data) {
-      config["data"] = data
+      config["data"] = data;
     }
 
     try {
@@ -96,18 +97,18 @@ const Content = (props) => {
         restaurants: [...resultJSON],
         modifyOrig: true,
         responseId: crypto.randomUUID(),
-      })
+      });
     } catch (err) {
       console.log("unable to get the data", err);
     } finally {
       setContent(function (prevState) {
         return {
           ...prevState,
-          showLoading: false
-        }
+          showLoading: false,
+        };
       });
     }
-  }
+  };
 
   const { restaurants, showLoading, modifyOrig, responseId } = content
   // console.log('content in the Content', content)
@@ -130,7 +131,7 @@ const Content = (props) => {
         />
       </SearchProvider>
     </div>
-  )
-}
+  );
+};
 
-export default Content
+export default Content;
