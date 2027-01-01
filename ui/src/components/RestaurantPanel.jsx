@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 
 // components
-import FilterPanel from "./filter/FilterPanel"
-import ListPanel from "./list/ListPanel"
-import Footer from "./layout/Footer"
+import FilterPanel from "./filter/FilterPanel";
+import ListPanel from "./list/ListPanel";
+import Footer from "./layout/Footer";
 
 const RestaurantsPanel = (props) => {
   // Initialize the initial restaurantPanelData and its modifier function
@@ -11,7 +11,7 @@ const RestaurantsPanel = (props) => {
     restaurants: [...props.restaurants],
     modifyOrig: false,
     responseId: props.responseId,
-  })
+  });
 
   useEffect(() => {
     setRestaurantPanelData({
@@ -19,27 +19,27 @@ const RestaurantsPanel = (props) => {
       restaurants: [...props.restaurants],
       modifyOrig: true,
       responseId: props.responseId,
-    })
-  }, [props.responseId])
+    });
+  }, [props.responseId]);
 
   const updateFilter = (restaurants) => {
     setRestaurantPanelData({
       ...restaurantPanelData,
       restaurants,
       modifyOrig: false,
-    })
-  }
+    });
+  };
 
-  const { restaurants, modifyOrig, responseId } = restaurantPanelData
-  const { showLoading } = props
+  const { restaurants, modifyOrig, responseId } = restaurantPanelData;
+  const { showLoading } = props;
   let showRestaurantsStyle =
-    showLoading == true ? "restaurants-list hide-div" : "restaurants-list"
+    showLoading == true ? "restaurants-list hide-div" : "restaurants-list";
 
   // if no restaurants found
   showRestaurantsStyle =
-    restaurants.length == 0 ? "restaurants-list hide-div" : "restaurants-list"
+    restaurants.length == 0 ? "restaurants-list hide-div" : "restaurants-list";
 
-  const showFooter = window.innerWidth < 500 ? true : false
+  const showFooter = window.innerWidth < 500 ? true : false;
 
   return (
     <>
@@ -68,7 +68,7 @@ const RestaurantsPanel = (props) => {
         />
       ) : null}
     </>
-  )
-}
+  );
+};
 
-export default RestaurantsPanel
+export default RestaurantsPanel;

@@ -27,7 +27,6 @@
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "helmet": "^8.3.0",
-    "html-react-parser": "^6.1.10",
     "mongodb": "^7.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

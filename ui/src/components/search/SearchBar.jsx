@@ -20,5 +20,5 @@ export default ({ searchText, searchTextChange, searchByValue }) => {
         search{" "}
       </button>
     </div>
-  )
-}
+  );
+};

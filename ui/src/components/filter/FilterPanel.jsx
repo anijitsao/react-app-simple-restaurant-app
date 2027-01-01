@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 
 // components
-import Filter from "./Filter"
+import Filter from "./Filter";
 
 // constants
-import Constants from "../Constants"
+import Constants from "../Constants";
 
 const FilterPanel = (props) => {
   // Initialize the initial filterPanelData and its modifier function
@@ -18,25 +18,25 @@ const FilterPanel = (props) => {
       dec: "",
       rating: "",
     },
-  })
+  });
 
   const [restaurantsData, setResturantsData] = useState({
     restaurants: [],
     restaurantsOrig: [],
-  })
+  });
 
   const [currentFilter, setCurrentFilter] = useState({
     cost: "",
     establishment: "",
     locality: "",
     sort: "rating",
-  })
+  });
 
-  const allConstants = Constants()
+  const allConstants = Constants();
 
   useEffect(() => {
-    updateFilterData()
-  }, [props.responseId])
+    updateFilterData();
+  }, [props.responseId]);
 
   const updateFilterData = () => {
     if (props.restaurants.length > 0) {
@@ -44,95 +44,95 @@ const FilterPanel = (props) => {
         ...restaurantsData,
         restaurants: [...props.restaurants],
         restaurantsOrig: [...props.restaurants],
-      })
-      computeFilters(props.restaurants)
+      });
+      computeFilters(props.restaurants);
     }
-  }
+  };
 
   const computeFilters = (restaurants = [...restaurantsData.restaurants]) => {
-    const establishments = {}
-    const cost = { low: 0, medium: 0, high: 0 }
-    const locality = {}
+    const establishments = {};
+    const cost = { low: 0, medium: 0, high: 0 };
+    const locality = {};
 
     restaurants.forEach((restaurant) => {
       // set up the cost filter
       if (restaurant.cost < allConstants.COST_CATEGORY["low"]) {
-        cost["low"] += 1
+        cost["low"] += 1;
       } else if (restaurant.cost <= allConstants.COST_CATEGORY["medium"]) {
-        cost["medium"] += 1
+        cost["medium"] += 1;
       } else {
-        cost["high"] += 1
+        cost["high"] += 1;
       }
 
       // compute different establishments count
       restaurant.establishment.forEach((establish) => {
-        const typeOfEstablishment = establish.toLowerCase()
+        const typeOfEstablishment = establish.toLowerCase();
 
         // if establishment is already present increment it
         if (establishments[typeOfEstablishment]) {
-          establishments[typeOfEstablishment] += 1
+          establishments[typeOfEstablishment] += 1;
         } else {
-          establishments[typeOfEstablishment] = 1
+          establishments[typeOfEstablishment] = 1;
         }
-      })
+      });
 
       // compute the locality
       if (locality[restaurant.locality]) {
-        locality[restaurant.locality] += 1
+        locality[restaurant.locality] += 1;
       } else {
-        locality[restaurant.locality] = 1
+        locality[restaurant.locality] = 1;
       }
-    })
+    });
 
-    setFilterPanelData({ ...filterPanelData, cost, establishments, locality })
-  }
+    setFilterPanelData({ ...filterPanelData, cost, establishments, locality });
+  };
 
   const applyFilter = (e) => {
-    const filterId = e.target.parentElement.id
-    console.log("e here", filterId)
+    const filterId = e.target.parentElement.id;
+    console.log("e here", filterId);
 
-    const filterType = filterId.substring(0, filterId.indexOf("-"))
-    const filterValue = filterId.substr(filterId.indexOf("-") + 1)
-    const currentFilterCopy = { ...currentFilter }
+    const filterType = filterId.substring(0, filterId.indexOf("-"));
+    const filterValue = filterId.substr(filterId.indexOf("-") + 1);
+    const currentFilterCopy = { ...currentFilter };
     if (filterType == "sort") {
-      currentFilterCopy[filterType] = filterValue
+      currentFilterCopy[filterType] = filterValue;
     } else {
       // if the filter is removed set it null, otherwise update it accordingly
       currentFilterCopy[filterType] =
-        currentFilterCopy[filterType] == filterValue ? "" : filterValue
+        currentFilterCopy[filterType] == filterValue ? "" : filterValue;
     }
 
     // update the currentFilter accordingly
-    setCurrentFilter(currentFilterCopy)
-    filterRestaurants(currentFilterCopy)
-  }
+    setCurrentFilter(currentFilterCopy);
+    filterRestaurants(currentFilterCopy);
+  };
 
   const sortRestaurants = (filterValue, restaurantSorted) => {
     switch (filterValue) {
       case "inc":
         restaurantSorted.sort((a, b) => {
-          return a.cost - b.cost
-        })
-        break
+          return a.cost - b.cost;
+        });
+        break;
       case "dec":
         restaurantSorted.sort((a, b) => {
-          return b.cost - a.cost
-        })
-        break
+          return b.cost - a.cost;
+        });
+        break;
       case "rating":
         restaurantSorted.sort((a, b) => {
-          return b.rating - a.rating
-        })
-        break
+          return b.rating - a.rating;
+        });
+        break;
     }
 
-    props.updateFilter(restaurantSorted)
-  }
+    props.updateFilter(restaurantSorted);
+  };
 
   // function to filter restaurants accoring to cost, establishment and locality
   const filterRestaurants = (currentFilter) => {
     // copy the list of original restaurants saved in the filterPanelData
-    let restaurantsFiltered = [...restaurantsData.restaurantsOrig]
+    let restaurantsFiltered = [...restaurantsData.restaurantsOrig];
 
     // apply all the filters one by one
     if (currentFilter["establishment"]) {
@@ -140,14 +140,14 @@ const FilterPanel = (props) => {
         return restaurant.establishment
           .join(",")
           .toLowerCase()
-          .includes(currentFilter["establishment"])
-      })
+          .includes(currentFilter["establishment"]);
+      });
     }
 
     if (currentFilter["locality"]) {
       restaurantsFiltered = restaurantsFiltered.filter((restaurant) => {
-        return restaurant.locality == currentFilter["locality"]
-      })
+        return restaurant.locality == currentFilter["locality"];
+      });
     }
 
     if (currentFilter["cost"]) {
@@ -158,43 +158,43 @@ const FilterPanel = (props) => {
             return (
               restaurant.cost <
               allConstants.COST_CATEGORY[currentFilter["cost"]]
-            )
-          })
-          break
+            );
+          });
+          break;
         case "medium":
           restaurantsFiltered = restaurantsFiltered.filter((restaurant) => {
             return (
               restaurant.cost <=
               allConstants.COST_CATEGORY[currentFilter["cost"]]
-            )
-          })
-          break
+            );
+          });
+          break;
         case "high":
           restaurantsFiltered = restaurantsFiltered.filter((restaurant) => {
             return (
               restaurant.cost >
               allConstants.COST_CATEGORY[currentFilter["cost"]]
-            )
-          })
-          break
+            );
+          });
+          break;
       }
     }
 
     // apply sort filters if any and re-compute the filters
-    computeFilters(restaurantsFiltered)
-    sortRestaurants(currentFilter.sort, restaurantsFiltered)
-    setResturantsData({ ...restaurantsData, restaurants: restaurantsFiltered })
-    props.updateFilter(restaurantsFiltered)
-  }
+    computeFilters(restaurantsFiltered);
+    sortRestaurants(currentFilter.sort, restaurantsFiltered);
+    setResturantsData({ ...restaurantsData, restaurants: restaurantsFiltered });
+    props.updateFilter(restaurantsFiltered);
+  };
 
-  const { cost, establishments, locality, sort } = filterPanelData
+  const { cost, establishments, locality, sort } = filterPanelData;
 
   const allFilters = [
     { name: "sort", items: sort },
     { name: "cost", items: cost },
     { name: "establishment", items: establishments },
     { name: "locality", items: locality },
-  ]
+  ];
 
   // render
   return (
@@ -208,10 +208,10 @@ const FilterPanel = (props) => {
             applyFilter={applyFilter}
             currentFilter={currentFilter}
           />
-        )
+        );
       })}
     </div>
-  )
-}
+  );
+};
 
-export default FilterPanel
+export default FilterPanel;
